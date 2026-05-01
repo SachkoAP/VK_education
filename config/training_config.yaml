@@ -1,0 +1,53 @@
+# Конфигурация обучения VLM-RU
+
+# Базовая модель
+base_model:
+  name: "deepvk/llava-saiga-8b"  # VLM модель от VK на основе LLaVA
+  # Альтернативы (меньшие модели для тестирования):
+  # - "llava-hf/llava-1.5-7b-hf"
+  # - "llava-hf/bakLlava-1-7b-hf"
+
+# Параметры LoRA
+lora:
+  r: 16
+  lora_alpha: 32
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+# Параметры обучения
+training:
+  output_dir: "./models/vlm-ru-lora"
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 2e-4
+  warmup_steps: 100
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 500
+  save_total_limit: 3
+  remove_unused_columns: false
+  fp16: false  # MPS не поддерживает fp16
+  bf16: false
+  gradient_checkpointing: true
+  optim: "adamw_torch"
+  lr_scheduler_type: "cosine"
+  max_grad_norm: 0.3
+  dataloader_num_workers: 2
+
+# Данные
+data:
+  max_train_samples: 5000  # Ограничение для тестирования (None = все данные)
+  max_eval_samples: 500
+  image_size: 336  # Размер изображений для LLaVA
+  max_seq_length: 512  # Максимальная длина последовательности
+
+# Пути к данным
+paths:
+  gqa_instructions: "deepvk/GQA-ru"
+  gqa_images: "deepvk/GQA-ru"
+  mmbench: "deepvk/MMBench-ru"
+  cache_dir: "./data/cache"
