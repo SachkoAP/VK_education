@@ -1,4 +1,4 @@
-# Результаты оценки модели VLM-RU
+ Результаты оценки модели VLM-RU
 
 В этой директории сохраняются результаты оценки обученной модели на бенчмарках:
 
@@ -7,9 +7,9 @@
 - `MMBench-ru_results.json` — полные результаты на MMBench-ru dev
 - `MMBench-ru_summary.json` — краткая сводка метрик MMBench-ru
 
-## Формат результатов
+ Формат результатов
 
-### GQA-ru
+ GQA-ru
 ```json
 {
   "dataset": "GQA-ru",
@@ -20,7 +20,7 @@
 }
 ```
 
-### MMBench-ru
+ MMBench-ru
 ```json
 {
   "dataset": "MMBench-ru",
